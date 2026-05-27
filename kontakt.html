@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firma IT</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<div id="kontener">
+
+    <section id="logo">
+        <img src="logo.png" alt="firma it">
+    </section>
+
+    <section id="menu">
+        <a href="index.html">Strona Główna</a>
+        <a href="uslugi.html">Usługi</a>
+        <a href="kontakt.html">Kontakt</a>
+    </section>
+
+    <section id="baner">
+        <img src="animacja.gif" alt="Usługi informatyczne">
+    </section>
+
+    <section id="glowny">
+
+        <h2>Kontakt</h2>
+
+        <table>
+            <tr>
+                <td>Imię:</td>
+                <td><input type="text" id="imie"></td>
+            </tr>
+
+            <tr>
+                <td>Nazwisko:</td>
+                <td><input type="text" id="nazwisko"></td>
+            </tr>
+
+            <tr>
+                <td>E-mail:</td>
+                <td><input type="email" id="email"></td>
+            </tr>
+
+            <tr>
+                <td>Zgłoszenie</td>
+                <td><textarea id="zgloszenie" rows="10" cols="40"></textarea></td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td>
+                    <input type="checkbox" id="regulamin">
+                    Zapoznałam/em się z regulaminem
+                </td>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td>
+                    <button type="reset">Resetuj</button>
+                    <button type="button" onclick="wyslij()">Prześlij</button>
+                </td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <p id="wynik"></p>
+
+    </section>
+
+    <section id="stopka">
+        <p>Autor strony: <strong>00000000000</strong></p>
+    </section>
+
+</div>
+
+<script>
+function wyslij() {
+
+    let imie = document.getElementById("imie").value;
+    let nazwisko = document.getElementById("nazwisko").value;
+    let zgloszenie = document.getElementById("zgloszenie").value;
+    let regulamin = document.getElementById("regulamin").checked;
+
+    let wynik = document.getElementById("wynik");
+
+    if(regulamin == false) {
+
+        wynik.innerHTML = "Musisz zapoznać się z regulaminem";
+        wynik.style.color = "red";
+
+    } else {
+
+        wynik.innerHTML =
+            imie.toUpperCase() + " " +
+            nazwisko.toUpperCase() +
+            "<br>Treść Twojej sprawy: " +
+            zgloszenie;
+
+        wynik.style.color = "Navy";
+    }
+}
+</script>
+
+</body>
+</html>l
